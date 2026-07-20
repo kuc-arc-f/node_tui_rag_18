@@ -52,6 +52,15 @@ GEMINI_API_KEY=
 ```
 
 ***
+* include/MyConfig.hpp
+* pg connect set
+```
+    std::string DB_HOST = "localhost";
+    std::string DB_NAME = "mydb";
+    std::string DB_USER = "root";
+    std::string DB_PASSWORD = "admin";
+```
+***
 * vcpkg install
 
 ```
