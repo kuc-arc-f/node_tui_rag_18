@@ -60,6 +60,17 @@ GEMINI_API_KEY=
     std::string DB_USER = "root";
     std::string DB_PASSWORD = "admin";
 ```
+
+* src-ts\pgvector.ts
+* pg connect , set
+```
+	host: "localhost",
+	port: 5432,
+	user: "root",
+	password: "admin",
+	database: "mydb",
+```
+
 ***
 * vcpkg install
 
