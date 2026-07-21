@@ -1,4 +1,5 @@
 CXX = clang++
+#CXX = g++
 CXXFLAG_1= -I./include -I/prog/vcpkg/installed/x64-windows/include
 CXXFLAG_2= -I/prog/postgresql-18.3-2/pgsql/include
 CXXFLAG_LIB_1= -L/prog/postgresql-18.3-2/pgsql/lib

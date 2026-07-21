@@ -6,7 +6,7 @@
 
  date    : 2026/07/19
 
- update :
+ update : 2026/07/20
 
 ***
 
@@ -116,7 +116,7 @@ npm i
 ***
 * embed
 ```
-npx tsx embed.ts
+npx tsx .\src-ts\embed.ts
 ```
 
 

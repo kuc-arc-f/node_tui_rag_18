@@ -138,6 +138,79 @@ public:
         return ret;
     }    
 
+    std::string get_embed(std::string query){
+        std::string ret = "";
+        try{
+            const char* api_key = std::getenv("GEMINI_API_KEY");
+            if (api_key != nullptr) {
+            }else{
+                std::cerr << "Error: GEMINI_API_KEY environment variable not set" << std::endl;
+                return ret;
+            }      
+            auto embeddings = getGeminiEmbedding(api_key, query);
+            //std::cout << "vlen=" << embeddings.size() << std::endl;
+            std::string out = "";
+            for (size_t i = 0; i < embeddings.size(); ++i) {
+                std::string s = std::to_string(embeddings[i]); 
+                if(i > 0){
+                    out += "," + s;
+                    //std::cout << "," << s;
+                }else{
+                    out = "[" + s;
+                    //std::cout << s;
+                }
+            }
+            ret = out + "]";
+            //for (size_t i = 0; i < 10; ++i) {
+                //std::cout << embeddings[i] << std::endl;
+            //}
+
+            return ret;
+        }  catch (const std::exception& e) {
+            std::cout << "Error , get_embed" << std::endl;
+        }  
+        return ret;
+    }
+    
+    std::string chat_post(std::string query){
+        std::string ret = "";
+        try{
+            const char* api_key = std::getenv("OPENROUTER_API_KEY");
+            if (api_key != nullptr) {
+            }else{
+                std::cerr << "Error: OPENROUTER_API_KEY environment variable not set" << std::endl;
+                std::cerr << "Please set it with: export OPENROUTER_API_KEY=your_api_key_here" << std::endl;
+                return ret;
+            }      
+            const char* model_name = std::getenv("OPENROUTER_MODEL");
+            if (!model_name) {
+                std::cerr << "Error: OPENROUTER_MODEL environment variable not set" << std::endl;
+                return ret;
+            }      
+            OpenRouterClient client(api_key);
+            auto response = client.sendChatCompletion(
+                model_name,
+                query,
+                1.0,
+                10000
+            );
+
+            if (response.has_value()) {
+                //std::cout << "Response: " << response.value() << std::endl;
+                auto outStr = response.value();
+                ret = outStr;
+                return ret;
+            } else {
+                std::cerr << "Failed to get response from API" << std::endl;
+                return ret;
+            }            
+            return ret;
+        } catch (const std::exception& e) {
+            std::cout << "Error , main" << std::endl;
+        }  
+        return ret;
+    }
+    
     std::string rag_search(
         std::string query, 
         std::string api_key ,
@@ -166,6 +239,7 @@ public:
             auto resultsCos   = client.searchCosine(embedding, 1);
             std::string out =  getStringResult(resultsCos, "Cosine-similar");
             //std::wcout << L"out=" << StringToWString(out) << L"\n";
+return out;
             std::string out_str = "日本語で、回答して欲しい。 \n要約して欲しい。\n\n";
             std::string resp_str = out;
             if(resp_str.empty()){
